@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Daftar Produk - POS Helmy</title>
+</head>
+<body>
+  <h1>Daftar Produk</h1>
+  <table border="1">
+    <thead>
+      <tr><th>ID</th><th>Nama Produk</th><th>Harga</th></tr>
+    </thead>
+    <tbody id="data"></tbody>
+  </table>
+
+  <script>
+    fetch("https://helmy.infinityfreeapp.com/webservice/api.php/records/products")
+      .then(res => res.json())
+      .then(res => {
+        let rows = "";
+        res.records.forEach(p => {
+          rows += `<tr><td>${p.id}</td><td>${p.name}</td><td>${p.unit_price}</td></tr>`;
+        });
+        document.getElementById("data").innerHTML = rows;
+      })
+      .catch(err => console.error(err));
+  </script>
+</body>
+</html>
+
